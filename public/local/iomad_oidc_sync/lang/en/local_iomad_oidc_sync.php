@@ -29,22 +29,22 @@
  */
 
 $string['agreeconsent'] = 'Consent';
-$string['approvalset'] = 'Approval of IOMAD OIDC sync granted successfully';
+$string['approvalset'] = 'Approval of Giftech OIDC sync granted successfully';
 $string['boilerplate'] = 'To set up the OIDC sync tasks you must first provide your TENANTNAME or GUID and then click on the appoval link.  Once you have approved, if the connection is not showing as green, click on the red-cross to check.';
 $string['configerror'] = 'Invalid configuration detected.';
 $string['configlogs'] = 'Config logs';
-$string['consent_title'] = 'IOMAD OIDC sync company consent';
+$string['consent_title'] = 'Giftech OIDC sync company consent';
 $string['consentlink'] = 'Submit consent with Microsoft';
 $string['graphproperties'] = 'MS Graph user select fields';
 $string['graphproperties_help'] = "By default, only a limited set of properties are returned (businessPhones, displayName, givenName, id, jobTitle, mail, mobilePhone, officeLocation, preferredLanguage, surname, userPrincipalName).<br>
 To return an alternative property set, you can specify the desired set of user properties in a comma separated list without spaces. For example, to return <b>only</b> displayName, givenName, and postalCode, set this value to <i>displayName,givenName,postalCode</i>.";
-$string['iomad_oidc_sync:manage'] = 'Manage IOMAD OIDC sync settings';
-$string['iomad_oidc_sync:view'] = 'View the IOMAD OIDC sync status';
+$string['iomad_oidc_sync:manage'] = 'Manage Giftech OIDC sync settings';
+$string['iomad_oidc_sync:view'] = 'View the Giftech OIDC sync status';
 $string['loglink'] = 'View Config log';
 $string['managermapping'] = '<b>NOTE</b> - If you are mapping local fields to the remote manager object, then please use the format <b>manager.<i>field</i></b> as the mapping value. E.g. <b>manager.mail</b>';
-$string['oidc_sync_task'] = 'IOMAD OIDC sync task';
-$string['pluginname'] = 'IOMAD OIDC sync';
-$string['privacy:metadata'] = 'The IOMAD OIDC sync plugin only shows data stored in other locations.';
+$string['oidc_sync_task'] = 'Giftech OIDC sync task';
+$string['pluginname'] = 'Giftech OIDC sync';
+$string['privacy:metadata'] = 'The Giftech OIDC sync plugin only shows data stored in other locations.';
 $string['settenantnameorguid'] = 'Set the Tenant name or GUID';
 $string['syncgroupid'] = 'Optional object ID of the group to be synchronised”';
 $string['tenantnameorguid'] = 'Tenant name or GUID';

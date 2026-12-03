@@ -1,0 +1,219 @@
+{{!
+ * @package   theme_edutor
+ * @copyright 2026
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ }}
+
+{{# companyselect.onecompany }}
+{{/ companyselect.onecompany }}
+{{^ companyselect.onecompany }}
+   <div class="row m-t-2 p-2 border border-secondary rounded edutor-company-selector-bar">
+       <div class="col-lg-8 col-md-12 d-flex align-items-center flex-wrap gap-3 edutor-company-selector-left">
+           <div class="edutor-company-bar-icon" aria-hidden="true">
+               <i class="fa fa-building-o"></i>
+           </div>
+           <div class="edutor-company-select-form-wrap">
+               {{{ companyselect.selectform }}}
+           </div>
+       </div>
+       <div class="col-lg-4 col-md-12 d-flex justify-content-lg-end align-items-center edutor-company-selector-right">
+           {{{ companyselect.suspended }}}
+       </div>
+   </div>
+{{/ companyselect.onecompany }}
+
+<div class="mt-3 iomad_company_admin">
+    {{> block_iomad_company_admin/tabs }}
+    <div class="tab-content" id="iomadDashboardTabContent">
+        {{# panes }}
+            <div class="tab-pane {{# selected }}active{{/ selected }} iomadlink_container" id="{{ category }}" role="tabpanel">
+                {{> block_iomad_company_admin/menuitem }}
+                <div class="clearfix"></div>
+            </div>
+        {{/ panes }}
+    </div>
+</div>
+
+{{#js}}
+(function() {
+    var wraps = document.querySelectorAll('.edutor-company-select-form-wrap');
+    wraps.forEach(function(wrap) {
+        if (wrap.dataset.edutorEnhanced) {
+            return;
+        }
+        var select = wrap.querySelector('select[name="company"]');
+        var form = wrap.querySelector('form');
+        if (!select || !form) {
+            return;
+        }
+        wrap.dataset.edutorEnhanced = '1';
+
+        var options = [];
+        var currentLabel = '';
+        var currentVal = select.value;
+        Array.prototype.forEach.call(select.options, function(opt) {
+            var text = (opt.textContent || '').trim();
+            if (!text) {
+                return;
+            }
+            if (opt.selected || opt.value === currentVal) {
+                if (!currentLabel) {
+                    currentLabel = text;
+                }
+            }
+            options.push({
+                value: opt.value,
+                label: text,
+                selected: opt.selected
+            });
+        });
+        if (!currentLabel && options.length) {
+            currentLabel = options[0].label;
+        }
+
+        function getInitials(name) {
+            var words = name.replace(/[^A-Za-z0-9\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
+            if (!words.length) {
+                return 'CO';
+            }
+            if (words.length === 1) {
+                return words[0].substring(0, 2).toUpperCase();
+            }
+            return (words[0][0] + words[1][0]).toUpperCase();
+        }
+
+        function getSubtitle(name) {
+            var words = name.trim().split(/\s+/).filter(Boolean);
+            if (words.length >= 3) {
+                return words.slice(-2).join(' ');
+            }
+            if (words.length === 2) {
+                return words[1];
+            }
+            return 'Organization';
+        }
+
+        var ui = document.createElement('div');
+        ui.className = 'edutor-company-combobox';
+        ui.innerHTML =
+            '<span class="edutor-company-combobox-label">Select a Company</span>' +
+            '<div class="edutor-company-combobox-control">' +
+                '<button type="button" class="edutor-company-trigger" aria-haspopup="listbox" aria-expanded="false">' +
+                    '<span class="edutor-company-chip">' +
+                        '<span class="edutor-company-chip-remove" title="Reset selection" aria-hidden="true">&times;</span>' +
+                        '<span class="edutor-company-chip-text"></span>' +
+                    '</span>' +
+                    '<span class="edutor-company-chevron" aria-hidden="true"><i class="fa fa-angle-down"></i></span>' +
+                '</button>' +
+                '<div class="edutor-company-popover" hidden>' +
+                    '<div class="edutor-company-search-box">' +
+                        '<i class="fa fa-search edutor-company-search-icon" aria-hidden="true"></i>' +
+                        '<input type="text" class="edutor-company-search-input" placeholder="Search company..." autocomplete="off" />' +
+                        '<button type="button" class="edutor-company-search-clear" aria-label="Clear search">&times;</button>' +
+                    '</div>' +
+                    '<div class="edutor-company-list" role="listbox"></div>' +
+                '</div>' +
+            '</div>';
+
+        ui.querySelector('.edutor-company-chip-text').textContent = currentLabel;
+        form.classList.add('edutor-native-company-form-hidden');
+        wrap.appendChild(ui);
+
+        var trigger = ui.querySelector('.edutor-company-trigger');
+        var popover = ui.querySelector('.edutor-company-popover');
+        var searchInput = ui.querySelector('.edutor-company-search-input');
+        var clearBtn = ui.querySelector('.edutor-company-search-clear');
+        var listEl = ui.querySelector('.edutor-company-list');
+
+        function renderList(filterText) {
+            var q = (filterText || '').trim().toLowerCase();
+            listEl.innerHTML = '';
+            var seen = {};
+            var matches = options.filter(function(item) {
+                var key = item.label.toLowerCase();
+                if (seen[key] || key === 'select a company') {
+                    return false;
+                }
+                seen[key] = true;
+                return !q || key.indexOf(q) !== -1;
+            });
+
+            if (!matches.length) {
+                var empty = document.createElement('div');
+                empty.className = 'edutor-company-empty';
+                empty.textContent = 'No matching companies found';
+                listEl.appendChild(empty);
+                return;
+            }
+
+            matches.forEach(function(item, index) {
+                var isCurrent = item.label === currentLabel || (q && index === 0);
+                var row = document.createElement('button');
+                row.type = 'button';
+                row.className = 'edutor-company-option' + (isCurrent ? ' is-highlighted' : '');
+                row.setAttribute('role', 'option');
+                row.innerHTML =
+                    '<span class="edutor-company-option-badge">' + getInitials(item.label) + '</span>' +
+                    '<span class="edutor-company-option-meta">' +
+                        '<span class="edutor-company-option-title"></span>' +
+                        '<span class="edutor-company-option-sub"></span>' +
+                    '</span>' +
+                    (isCurrent ? '<span class="edutor-company-option-check" aria-hidden="true"><i class="fa fa-check"></i></span>' : '');
+                row.querySelector('.edutor-company-option-title').textContent = item.label;
+                row.querySelector('.edutor-company-option-sub').textContent = getSubtitle(item.label);
+                row.addEventListener('click', function() {
+                    select.value = item.value;
+                    form.submit();
+                });
+                listEl.appendChild(row);
+            });
+        }
+
+        function openPopover() {
+            popover.hidden = false;
+            trigger.setAttribute('aria-expanded', 'true');
+            ui.classList.add('is-open');
+            renderList(searchInput.value);
+            setTimeout(function() {
+                searchInput.focus();
+            }, 20);
+        }
+
+        function closePopover() {
+            popover.hidden = true;
+            trigger.setAttribute('aria-expanded', 'false');
+            ui.classList.remove('is-open');
+        }
+
+        trigger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (popover.hidden) {
+                openPopover();
+            } else {
+                closePopover();
+            }
+        });
+
+        searchInput.addEventListener('input', function() {
+            renderList(searchInput.value);
+        });
+
+        clearBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            searchInput.value = '';
+            renderList('');
+            searchInput.focus();
+        });
+
+        popover.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        document.addEventListener('click', function() {
+            if (!popover.hidden) {
+                closePopover();
+            }
+        });
+    });
+})();
+{{/js}}

@@ -1,0 +1,60 @@
+# syntax=docker/dockerfile:1
+FROM php:8.4-apache
+
+# Install system dependencies and PHP extensions required by Moodle / IOMAD 5.1.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    unzip \
+    libpq-dev \
+    libicu-dev \
+    libzip-dev \
+    libpng-dev \
+    libjpeg62-turbo-dev \
+    libfreetype6-dev \
+    libwebp-dev \
+    libxml2-dev \
+    libsodium-dev \
+    libonig-dev \
+    libcurl4-openssl-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
+    && docker-php-ext-install -j"$(nproc)" \
+        gd \
+        intl \
+        zip \
+        soap \
+        exif \
+        mysqli \
+        pgsql \
+        pdo_pgsql \
+        opcache \
+        sockets \
+    && a2enmod rewrite headers expires deflate \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy Composer binary for installing production PHP dependencies.
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+
+# Copy PHP, Apache, and entrypoint configurations.
+COPY docker/php-iomad.ini /usr/local/etc/php/conf.d/99-iomad.ini
+COPY docker/apache-iomad.conf /etc/apache2/sites-available/iomad.conf.template
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && chmod +x /usr/local/bin/entrypoint.sh
+
+# Install Composer dependencies first for better Docker layer caching.
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --classmap-authoritative --no-interaction --no-progress --prefer-dist
+
+# Copy IOMAD 5.1 codebase and install cloud-ready config.php.
+COPY . .
+RUN cp /var/www/html/docker/config.vercel.php /var/www/html/config.php \
+    && test -f /var/www/html/public/config.php \
+    && test -f /var/www/html/public/auth/iomadsaml2/.extlib/simplesamlphp/vendor/autoload.php \
+    && rm -f /var/www/html/public/phpcheck.php.php /var/www/html/public/phpinfo.php.php \
+    && chown -R www-data:www-data /var/www/html/config.php
+
+ENV PORT=80
+EXPOSE 80
+
+CMD ["/usr/local/bin/entrypoint.sh"]

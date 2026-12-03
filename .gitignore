@@ -60,3 +60,9 @@ phpcs.xml
 jsconfig.json
 UPGRADING-CURRENT.md
 .phpunit.cache
+.vercel
+.env*
+/public/phpcheck.php.php
+/public/phpinfo.php.php
+/public/theme/dshumilah.zip
+/public/theme/edutor/

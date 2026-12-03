@@ -1,0 +1,192 @@
+{{!
+    @template core/loginform
+
+    Dshumilah styled login card matching the "Welcome Back" design.
+}}
+<div class="loginform dshumilah-loginform">
+    <div class="dshumilah-card-header">
+        <h1 class="dshumilah-card-title">Welcome Back</h1>
+        <p class="dshumilah-card-subtitle">Log in to your <span class="dshumilah-account-name">{{sitename}}</span> account</p>
+        <div class="dshumilah-card-accent-bar" aria-hidden="true"></div>
+    </div>
+
+    {{#maintenance}}
+        <div class="alert alert-danger login-maintenance">
+            {{{maintenance}}}
+        </div>
+    {{/maintenance}}
+    {{#error}}
+        <div class="alert alert-danger" id="loginerrormessage" role="alert">{{error}}</div>
+    {{/error}}
+    {{#info}}
+        <div class="alert alert-info" id="logininfomessage" role="status">{{info}}</div>
+    {{/info}}
+
+    {{#showloginform}}
+        <form class="login-form dshumilah-form" action="{{loginurl}}" method="post" id="login">
+            <input id="anchor" type="hidden" name="anchor" value="">
+            <script>document.getElementById('anchor').value = location.hash;</script>
+            <input type="hidden" name="logintoken" value="{{logintoken}}">
+
+            <div class="login-form-username dshumilah-input-group mb-3">
+                <label for="username" class="visually-hidden">Email or Username</label>
+                <span class="dshumilah-input-icon" aria-hidden="true"><i class="fa fa-user-o fa-user"></i></span>
+                <input type="text" name="username" id="username"
+                    class="form-control dshumilah-input"
+                    value="{{username}}"
+                    placeholder="Email or Username"
+                    autocomplete="username">
+            </div>
+
+            <div class="login-form-password dshumilah-input-group mb-3">
+                <label for="password" class="visually-hidden">{{#str}} password {{/str}}</label>
+                <span class="dshumilah-input-icon" aria-hidden="true"><i class="fa fa-lock"></i></span>
+                <input type="password" name="password" id="password" value=""
+                    class="form-control dshumilah-input dshumilah-input-password"
+                    placeholder="{{#cleanstr}}password{{/cleanstr}}"
+                    autocomplete="current-password">
+                <button type="button" class="dshumilah-pw-toggle" id="dshumilahPwToggle" aria-label="Toggle password visibility">
+                    <i class="fa fa-eye-slash" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            {{#recaptcha}}
+                <div class="login-form-recaptcha mb-3">
+                    {{{recaptcha}}}
+                </div>
+            {{/recaptcha}}
+
+            <div class="dshumilah-form-options mb-4">
+                <label class="dshumilah-remember">
+                    <input type="checkbox" id="dshumilahRemember" class="dshumilah-checkbox" />
+                    <span>Remember me</span>
+                </label>
+                <a href="{{forgotpasswordurl}}" class="dshumilah-forgot-link">Forgot password?</a>
+            </div>
+
+            <div class="login-form-submit mb-3">
+                <button class="btn btn-primary dshumilah-login-btn" type="submit" id="loginbtn">
+                    <span>Log In</span>
+                    <i class="fa fa-arrow-right dshumilah-login-arrow" aria-hidden="true"></i>
+                </button>
+            </div>
+        </form>
+    {{/showloginform}}
+
+    {{#hasidentityproviders}}
+        <div class="dshumilah-or-divider"><span>or</span></div>
+        <div class="login-identityproviders mb-3">
+            {{#identityproviders}}
+                <a class="btn dshumilah-guest-btn w-100 mb-2" href="{{url}}">
+                    {{#iconurl}}
+                        <img src="{{iconurl}}" alt="" width="20" height="20"/>
+                    {{/iconurl}}
+                    <span>{{name}}</span>
+                </a>
+            {{/identityproviders}}
+        </div>
+    {{/hasidentityproviders}}
+
+    {{#canloginasguest}}
+        {{^hasidentityproviders}}
+            <div class="dshumilah-or-divider"><span>or</span></div>
+        {{/hasidentityproviders}}
+        <form action="{{loginurl}}" method="post" id="guestlogin" class="dshumilah-guest-form">
+            <input type="hidden" name="logintoken" value="{{logintoken}}">
+            <input type="hidden" name="username" value="guest" />
+            <input type="hidden" name="password" value="guest" />
+            <button class="btn dshumilah-guest-btn w-100" type="submit" id="loginguestbtn">
+                <i class="fa fa-users dshumilah-guest-icon" aria-hidden="true"></i>
+                <span>Access as Guest</span>
+            </button>
+        </form>
+    {{/canloginasguest}}
+
+    {{#cansignup}}
+        <div class="login-signup mt-3 text-center">
+            <a class="dshumilah-signup-link" href="{{signupurl}}">{{#str}}startsignup{{/str}}</a>
+        </div>
+    {{/cansignup}}
+
+    <div class="dshumilah-card-footer">
+        {{#languagemenu}}
+            <div class="login-languagemenu">
+                {{>core/action_menu}}
+            </div>
+        {{/languagemenu}}
+        <button type="button" class="dshumilah-cookies-link"
+            data-modal="alert"
+            data-modal-title-str='["cookiesenabled", "core"]'
+            data-modal-content-str='["cookiesenabled_help_html", "core"]'>{{#str}}cookiesnotice{{/str}}</button>
+    </div>
+</div>
+
+{{#js}}
+    (function() {
+        var card = document.querySelector('.dshumilah-login-card');
+        var accountSpan = document.querySelector('.dshumilah-account-name');
+        if (card && accountSpan && card.dataset.institution) {
+            accountSpan.textContent = card.dataset.institution;
+        }
+
+        // Password show/hide toggle.
+        var pwInput = document.getElementById('password');
+        var pwBtn = document.getElementById('dshumilahPwToggle');
+        if (pwInput && pwBtn) {
+            pwBtn.addEventListener('click', function() {
+                var isPassword = pwInput.type === 'password';
+                pwInput.type = isPassword ? 'text' : 'password';
+                var icon = pwBtn.querySelector('i');
+                if (icon) {
+                    icon.className = isPassword ? 'fa fa-eye' : 'fa fa-eye-slash';
+                }
+            });
+        }
+
+        // Remember username convenience checkbox.
+        var userInput = document.getElementById('username');
+        var rememberBox = document.getElementById('dshumilahRemember');
+        var loginForm = document.getElementById('login');
+        try {
+            if (userInput && rememberBox) {
+                var saved = localStorage.getItem('dshumilah_remember_user');
+                if (saved && !userInput.value) {
+                    userInput.value = saved;
+                    rememberBox.checked = true;
+                }
+                if (loginForm) {
+                    loginForm.addEventListener('submit', function() {
+                        if (rememberBox.checked && userInput.value.trim()) {
+                            localStorage.setItem('dshumilah_remember_user', userInput.value.trim());
+                        } else {
+                            localStorage.removeItem('dshumilah_remember_user');
+                        }
+                    });
+                }
+            }
+        } catch (e) {}
+    })();
+    {{^error}}
+        {{#autofocusform}}
+            require(['core_form/events'], function(FormEvent) {
+                function autoFocus() {
+                    const userNameField = document.getElementById('username');
+                    const passwordField = document.getElementById('password');
+                    if (userNameField && userNameField.value.length == 0) {
+                        userNameField.focus();
+                    } else if (passwordField) {
+                        passwordField.focus();
+                    }
+                }
+                autoFocus();
+                window.addEventListener(FormEvent.eventTypes.fieldStructureChanged, autoFocus);
+            });
+        {{/autofocusform}}
+    {{/error}}
+    require(['core_form/submit'], function(Submit) {
+        Submit.init("loginbtn");
+        {{#canloginasguest}}
+            Submit.init("loginguestbtn");
+        {{/canloginasguest}}
+    });
+{{/js}}

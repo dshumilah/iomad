@@ -392,6 +392,29 @@ class company {
             }
         }
 
+        // Deal with institution-specific login landing background image.
+        if (!empty($data->companyloginbackground)) {
+            file_save_draft_area_files($data->companyloginbackground,
+                                       $systemcontext->id,
+                                       'theme_dshumilah',
+                                       'companyloginbg',
+                                       $data->id,
+                                       ['subdirs' => 0, 'maxfiles' => 1]);
+        }
+
+        // Save per-company Dshumilah dashboard icon & active tab colours.
+        foreach (['iconcolor', 'activetabcolor'] as $colourfield) {
+            if (property_exists($data, $colourfield)) {
+                $rawcolour = trim((string) $data->{$colourfield});
+                $configname = 'company_' . $data->id . '_' . $colourfield;
+                if (preg_match('/^#?(?:[0-9a-f]{3}|[0-9a-f]{6})$/i', $rawcolour)) {
+                    set_config($configname, '#' . strtolower(ltrim($rawcolour, '#')), 'theme_dshumilah');
+                } else {
+                    unset_config($configname, 'theme_dshumilah');
+                }
+            }
+        }
+
         // Deal with certificates.
         if (!empty($data->uselogo) && !empty($data->usesignature) && !empty($data->useborder)
                                         && !empty($data->usewatermark) && !empty($data->showgrade)) {

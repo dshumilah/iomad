@@ -26,10 +26,10 @@
 $string['attendance'] = 'Attendees';
 $string['downloadcsv'] = 'Download as CSV file';
 $string['event'] = 'Training event - ';
-$string['iomad_attendance:view'] = 'IOMAD attendance report';
+$string['iomad_attendance:view'] = 'Giftech attendance report';
 $string['nocourses'] = '<h2>There are no training events</h2>
 <p>There are no training event activities set up in any of your courses.</p>';
 $string['pluginname'] = 'Attendance report by course';
-$string['privacy:metadata'] = 'The Local IOMAD attendance report only shows data stored in other locations.';
+$string['privacy:metadata'] = 'The Local Giftech attendance report only shows data stored in other locations.';
 $string['repcourseattendance'] = 'Attendance report by course';
-$string['report_attendance:view'] = 'View course IOMAD attendance report';
+$string['report_attendance:view'] = 'View course Giftech attendance report';

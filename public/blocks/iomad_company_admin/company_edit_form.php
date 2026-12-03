@@ -166,6 +166,8 @@ if (!$new) {
                                       'currentparentid',
                                       'customcss',
                                       'headingcolor',
+                                      'iconcolor',
+                                      'activetabcolor',
                                       'linkcolor',
                                       'showgrade',
                                       'maincolor',
@@ -245,6 +247,23 @@ file_prepare_draft_area($draftcompanyfaviconid,
                         ['maxfiles' => 1]);
 $companyrecord->companyfavicon = $draftcompanyfaviconid;
 
+$draftcompanyloginbgid = file_get_submitted_draft_itemid('companyloginbackground');
+file_prepare_draft_area($draftcompanyloginbgid,
+                        $systemcontext->id,
+                        'theme_dshumilah',
+                        'companyloginbg', $companyid,
+                        ['subdirs' => 0, 'maxfiles' => 1]);
+$companyrecord->companyloginbackground = $draftcompanyloginbgid;
+
+// Load per-company Dshumilah dashboard icon & active tab colours.
+if (!empty($companyid)) {
+    $companyrecord->iconcolor = (string) (get_config('theme_dshumilah', 'company_' . $companyid . '_iconcolor') ?: '');
+    $companyrecord->activetabcolor = (string) (get_config('theme_dshumilah', 'company_' . $companyid . '_activetabcolor') ?: '');
+} else {
+    $companyrecord->iconcolor = '';
+    $companyrecord->activetabcolor = '';
+}
+
 // Are we creating a child company?
 if (!empty($new) && !empty($parentid)) {
     // Did we stash the company information in SESSION?
@@ -315,6 +334,14 @@ if (!empty($new) && !empty($parentid)) {
     if (!empty($parentcompanyoptions->linkcolor)) {
         $companyrecord->linkcolor = $parentcompanyoptions->linkcolor;
     }
+    $parenticoncolor = get_config('theme_dshumilah', 'company_' . $parentid . '_iconcolor');
+    if (!empty($parenticoncolor)) {
+        $companyrecord->iconcolor = (string) $parenticoncolor;
+    }
+    $parentactivetabcolor = get_config('theme_dshumilah', 'company_' . $parentid . '_activetabcolor');
+    if (!empty($parentactivetabcolor)) {
+        $companyrecord->activetabcolor = (string) $parentactivetabcolor;
+    }
     if (!empty($parentcompanyoptions->custommenuitems)) {
         $companyrecord->custommenuitems = $parentcompanyoptions->custommenuitems;
     }
@@ -342,6 +369,14 @@ if (!empty($new) && !empty($parentid)) {
                             'favicon' . $parentid, 0,
                             ['maxfiles' => 1]);
     $companyrecord->companyfavicon = $draftcompanyfaviconid;
+
+    $draftcompanyloginbgid = file_get_submitted_draft_itemid('companyloginbackground');
+    file_prepare_draft_area($draftcompanyloginbgid,
+                            $systemcontext->id,
+                            'theme_dshumilah',
+                            'companyloginbg', $parentid,
+                            ['subdirs' => 0, 'maxfiles' => 1]);
+    $companyrecord->companyloginbackground = $draftcompanyloginbgid;
 } else {
     // If the parent has been set to none, we need to capture that here.
     if ($parentchanged) {

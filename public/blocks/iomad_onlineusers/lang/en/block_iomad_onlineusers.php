@@ -23,8 +23,8 @@
  */
 
 $string['configtimetosee'] = 'Number of minutes determining the period of inactivity after which a user is no longer considered to be online.';
-$string['iomad_onlineusers:addinstance'] = 'Add a new IOMAD online users block';
-$string['iomad_onlineusers:myaddinstance'] = 'Add a new IOMAD online users block to user\'s dashboard';
+$string['iomad_onlineusers:addinstance'] = 'Add a new Giftech online users block';
+$string['iomad_onlineusers:myaddinstance'] = 'Add a new Giftech online users block to user\'s dashboard';
 $string['iomad_onlineusers:viewlist'] = 'View list of online users';
 $string['nouser'] = 'No online users';
 $string['numuser'] = '{$a} online user';
@@ -35,6 +35,6 @@ $string['onlinestatushiding'] = 'Online status hiding';
 $string['onlinestatushiding_desc'] = 'If enabled, users have the option to hide their online status from other users.';
 $string['otherusers'] = 'Other users ({$a})';
 $string['periodnminutes'] = 'last {$a} minutes';
-$string['pluginname'] = 'IOMAD Online users';
+$string['pluginname'] = 'Giftech Online users';
 $string['privacy:metadata:preference:uservisibility'] = 'Online status visible to other users in the Online users block.';
 $string['timetosee'] = 'Remove after inactivity (minutes)';

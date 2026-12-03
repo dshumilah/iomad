@@ -26,16 +26,16 @@
 defined('MOODLE_INTERNAL') || die();
 
 // Raw SCSS setting.
-$string['choosereadme'] = 'IOMAD Bootstrap is a highly-customisable theme, based on Boost, with an alternative navigation layout. This theme is intended to be used directly, or as a parent theme when creating or updating custom themes to utilise Bootstrap 4.';
-$string['configtitle'] = 'IOMAD Bootstrap';
+$string['choosereadme'] = 'Giftech Bootstrap is a highly-customisable theme, based on Boost, with an alternative navigation layout. This theme is intended to be used directly, or as a parent theme when creating or updating custom themes to utilise Bootstrap 4.';
+$string['configtitle'] = 'Giftech Bootstrap';
 $string['navbardark'] = 'Use a dark style navbar';
 $string['navbardarkdesc'] = 'Swaps text and background colours for the navbar at the top of the page between dark and light.';
-$string['pluginname'] = 'IOMAD Bootstrap';
+$string['pluginname'] = 'Giftech Bootstrap';
 $string['presetfiles'] = 'Additional theme preset files';
 $string['presetfiles_desc'] = 'Preset files can be used to dramatically alter the appearance of a theme.';
 $string['preset'] = 'Theme preset';
 $string['preset_desc'] = 'Pick a preset to broadly change the look of the theme.';
-$string['privacy:metadata'] = 'The IOMAD Bootstrap theme does not store any personal data.';
+$string['privacy:metadata'] = 'The Giftech Bootstrap theme does not store any personal data.';
 $string['region-side-post'] = 'Right';
 $string['region-side-pre'] = 'Left';
 $string['sitetitle'] = 'Site title';

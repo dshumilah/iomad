@@ -23,10 +23,10 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['dashboardtext'] = 'Click here to start using IOMAD';
-$string['iomad_welcome:addinstance'] = 'Add a new IOMAD Welcome block';
-$string['iomad_welcome:myaddinstance'] = 'Add a new IOMAD Welcome block to the user\'s dashboard';
-$string['iomad_welcome:view'] = 'View IOMAD Welcome';
-$string['message'] = 'Welcome to <b>IOMAD</b> from E-Learn Design Limited. IOMAD is controlled from its own Dashboard. Follow the link below. You will start by creating your first company.';
-$string['pluginname'] = 'IOMAD - Welcome';
-$string['privacy:metadata'] = 'The IOMAD Welcome block only shows data stored in other locations.';
+$string['dashboardtext'] = 'Click here to start using Giftech';
+$string['iomad_welcome:addinstance'] = 'Add a new Giftech Welcome block';
+$string['iomad_welcome:myaddinstance'] = 'Add a new Giftech Welcome block to the user\'s dashboard';
+$string['iomad_welcome:view'] = 'View Giftech Welcome';
+$string['message'] = 'Welcome to <b>Giftech</b> from E-Learn Design Limited. Giftech is controlled from its own Dashboard. Follow the link below. You will start by creating your first company.';
+$string['pluginname'] = 'Giftech - Welcome';
+$string['privacy:metadata'] = 'The Giftech Welcome block only shows data stored in other locations.';

@@ -653,6 +653,73 @@ class company_edit_form extends company_moodleform {
             if ( $isiomadtheme || $ischild) {
                 $mform->addElement('HTML', get_string('theoptionsbelow',
                                                       'block_iomad_company_admin'));
+
+                // Show tenant colour options before the large logo uploaders,
+                // so they are easy to find in the Appearance section.
+                // Dshumilah uses IOMAD's existing per-company colour fields.
+                $isdshumilahtheme = in_array($companytheme, ['dshumilah', 'edutor'], true);
+                $themelangcomponent = ($companytheme === 'edutor') ? 'theme_edutor' : 'theme_dshumilah';
+                if ($isdshumilahtheme) {
+                    $headingcolourlabel = get_string('navbarcolor', $themelangcomponent);
+                    $maincolourlabel = get_string('secondarycolor', $themelangcomponent);
+                    $linkcolourlabel = get_string('primarycolor', $themelangcomponent);
+                } else {
+                    $headingcolourlabel = get_string('headingcolor', 'block_iomad_company_admin');
+                    $maincolourlabel = get_string('maincolor', 'block_iomad_company_admin');
+                    $linkcolourlabel = get_string('linkcolor', 'block_iomad_company_admin');
+                }
+                $mform->addElement(
+                    'iomad_colourpicker',
+                    'headingcolor',
+                    $headingcolourlabel,
+                    ['size' => 20, 'maxlength' => 20]);
+                $mform->setType('headingcolor', PARAM_CLEAN);
+                if ($isdshumilahtheme) {
+                    $mform->addHelpButton('headingcolor', 'navbarcolor', $themelangcomponent);
+                }
+                if ($isdshumilahtheme) {
+                    $mform->addElement(
+                        'iomad_colourpicker',
+                        'bgcolor_header',
+                        get_string('sidebarcolor', 'theme_dshumilah'),
+                        ['size' => 7, 'maxlength' => 7]);
+                    $mform->setType('bgcolor_header', PARAM_CLEAN);
+                    $mform->addHelpButton('bgcolor_header', 'sidebarcolor', 'theme_dshumilah');
+                }
+                $mform->addElement(
+                    'iomad_colourpicker',
+                    'maincolor',
+                    $maincolourlabel,
+                    ['size' => 20, 'maxlength' => 20]);
+                $mform->setType('maincolor', PARAM_CLEAN);
+                if ($isdshumilahtheme) {
+                    $mform->addHelpButton('maincolor', 'secondarycolor', $themelangcomponent);
+                }
+                $mform->addElement(
+                    'iomad_colourpicker',
+                    'linkcolor',
+                     $linkcolourlabel,
+                     ['size' => 20, 'maxlength' => 20]);
+                $mform->setType('linkcolor', PARAM_CLEAN);
+                if ($isdshumilahtheme) {
+                    $mform->addHelpButton('linkcolor', 'primarycolor', $themelangcomponent);
+                    $mform->addElement(
+                        'iomad_colourpicker',
+                        'iconcolor',
+                        get_string('iconcolor', 'theme_dshumilah'),
+                        ['size' => 20, 'maxlength' => 20]);
+                    $mform->setType('iconcolor', PARAM_CLEAN);
+                    $mform->addHelpButton('iconcolor', 'iconcolor', 'theme_dshumilah');
+
+                    $mform->addElement(
+                        'iomad_colourpicker',
+                        'activetabcolor',
+                        get_string('activetabcolor', 'theme_dshumilah'),
+                        ['size' => 20, 'maxlength' => 20]);
+                    $mform->setType('activetabcolor', PARAM_CLEAN);
+                    $mform->addHelpButton('activetabcolor', 'activetabcolor', 'theme_dshumilah');
+                }
+
                 $mform->addElement('filemanager', 'companylogo',
                                     get_string('companylogo', 'block_iomad_company_admin'), null,
                                     ['maxfiles' => 1,
@@ -670,28 +737,17 @@ class company_edit_form extends company_moodleform {
                                     ['maxfiles' => 1,
                                      'accepted_types' => ['image']]);
 
+                $mform->addElement('filemanager', 'companyloginbackground',
+                                    get_string('companyloginbackground', 'theme_dshumilah'), null,
+                                    ['subdirs' => 0,
+                                     'maxfiles' => 1,
+                                     'accepted_types' => ['image']]);
+                $mform->addHelpButton('companyloginbackground', 'companyloginbackground', 'theme_dshumilah');
+
                 $mform->addElement('textarea', 'customcss',
                                     get_string('customcss', 'block_iomad_company_admin'),
                                     'wrap="virtual" rows="20" cols="75"');
                 $mform->setType('customcss', PARAM_RAW);
-                $mform->addElement(
-                    'iomad_colourpicker',
-                    'headingcolor',
-                    get_string('headingcolor', 'block_iomad_company_admin'),
-                    ['size' => 20, 'maxlength' => 20]);
-                $mform->setType('headingcolor', PARAM_CLEAN);
-                $mform->addElement(
-                    'iomad_colourpicker',
-                    'maincolor',
-                    get_string('maincolor', 'block_iomad_company_admin'),
-                    ['size' => 20, 'maxlength' => 20]);
-                $mform->setType('maincolor', PARAM_CLEAN);
-                $mform->addElement(
-                    'iomad_colourpicker',
-                    'linkcolor',
-                     get_string('linkcolor', 'block_iomad_company_admin'),
-                     ['size' => 20, 'maxlength' => 20]);
-                $mform->setType('linkcolor', PARAM_CLEAN);
             } else {
                 $mform->addElement('hidden', 'id_companylogo', $this->companyrecord->companylogo);
                 $mform->addElement('hidden', 'companylogo', $this->companyrecord->companylogo);
@@ -701,10 +757,16 @@ class company_edit_form extends company_moodleform {
                 $mform->setType('customcss', PARAM_RAW);
                 $mform->addElement('hidden', 'headingcolor');
                 $mform->setType('headingcolor', PARAM_CLEAN);
+                $mform->addElement('hidden', 'bgcolor_header');
+                $mform->setType('bgcolor_header', PARAM_CLEAN);
                 $mform->addElement('hidden', 'maincolor');
                 $mform->setType('maincolor', PARAM_CLEAN);
                 $mform->addElement('hidden', 'linkcolor');
                 $mform->setType('linkcolor', PARAM_CLEAN);
+                $mform->addElement('hidden', 'iconcolor');
+                $mform->setType('iconcolor', PARAM_CLEAN);
+                $mform->addElement('hidden', 'activetabcolor');
+                $mform->setType('activetabcolor', PARAM_CLEAN);
             }
 
             // Company custom menu items.

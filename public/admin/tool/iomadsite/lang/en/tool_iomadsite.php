@@ -24,10 +24,10 @@
  */
 
 $string['doit'] = 'Ok. Go ahead!';
-$string['explanation'] = 'Tool generates fake data for an IOMAD site. It can only be run by the administrator in Debugging mode. This
+$string['explanation'] = 'Tool generates fake data for an Giftech site. It can only be run by the administrator in Debugging mode. This
     is only for test sites. It will completely destroy an existing site.';
-$string['makesite'] = 'Make IOMAD fake development site';
+$string['makesite'] = 'Make Giftech fake development site';
 $string['notdebugging'] = 'Developer debugging mode is required to run this tool';
-$string['pluginname'] = 'IOMAD development data generator';
-$string['privacy:metadata'] = 'The IOMAD site generator admin tool only shows data stored in other locations.';
+$string['pluginname'] = 'Giftech development data generator';
+$string['privacy:metadata'] = 'The Giftech site generator admin tool only shows data stored in other locations.';
 

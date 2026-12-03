@@ -258,32 +258,154 @@ class core_renderer extends \core_renderer {
      * @return string HTML fragment.
      */
     public function standard_head_html() {
-        global $SITE, $PAGE, $DB;
+        global $SITE, $PAGE, $DB, $CFG;
 
         // Inject additional 'live' css
         $css = '';
+        $themename = !empty($PAGE->theme) ? $PAGE->theme->name : '';
+        $isedutortheme = in_array($themename, ['dshumilah', 'edutor'], true);
+
+        // Auto-migrate any database or session references from 'edutor' to 'dshumilah'.
+        $hascompanytable = !empty($DB) && !during_initial_install() && $DB->get_manager()->table_exists('local_iomad_companies');
+        if (!empty($DB) && is_dir($CFG->dirroot . '/theme/dshumilah')) {
+            if (($CFG->theme ?? '') === 'edutor') {
+                set_config('theme', 'dshumilah');
+            }
+            if ($hascompanytable && $DB->record_exists('local_iomad_companies', ['theme' => 'edutor'])) {
+                $DB->set_field('local_iomad_companies', 'theme', 'dshumilah', ['theme' => 'edutor']);
+            }
+            global $SESSION;
+            if (!empty($SESSION->theme) && $SESSION->theme === 'edutor') {
+                $SESSION->theme = 'dshumilah';
+            }
+        }
 
         // Get company colours
-        $companyid = iomad::get_my_companyid(\context_system::instance(), false);
-        if ($companyrec = $DB->get_record('local_iomad_companies', array('id' => $companyid))) {
+        $companyid = $hascompanytable ? iomad::get_my_companyid(\context_system::instance(), false) : 0;
+        if ($hascompanytable && $companyid && ($companyrec = $DB->get_record('local_iomad_companies', array('id' => $companyid)))) {
             $company = $DB->get_record('local_iomad_companies', array('id' => $companyid), '*', MUST_EXIST);
-            $linkcolor = $company->linkcolor;
-            if ($linkcolor) {
-                $css .= 'a {color: ' . $linkcolor . '} ';
-            }
-            $headingcolor = $company->headingcolor;
-            if ($headingcolor) {
-                $css .= '.navbar {background-color: ' . $headingcolor . '!important} ';
-            }
-            $maincolor = $company->maincolor;
-            if ($maincolor) {
-                $css .= 'body, #nav-drawer {background-color: ' . $maincolor . '!important} ';
+            $normalisecolour = static function($colour) {
+                $colour = trim((string)$colour);
+                if (!preg_match('/^#?(?:[0-9a-f]{3}|[0-9a-f]{6})$/i', $colour)) {
+                    return '';
+                }
+                return '#' . ltrim($colour, '#');
+            };
+            $colourchannels = static function($colour) {
+                $hex = ltrim($colour, '#');
+                if (strlen($hex) === 3) {
+                    $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+                }
+                return [
+                    hexdec(substr($hex, 0, 2)),
+                    hexdec(substr($hex, 2, 2)),
+                    hexdec(substr($hex, 4, 2)),
+                ];
+            };
+
+            $luminanceof = static function(int $r, int $g, int $b): float {
+                $lin = static function($c): float {
+                    $c /= 255;
+                    return $c <= 0.04045 ? $c / 12.92 : pow(($c + 0.055) / 1.055, 2.4);
+                };
+                return 0.2126 * $lin($r) + 0.7152 * $lin($g) + 0.0722 * $lin($b);
+            };
+            $softtintof = static function(int $r, int $g, int $b, float $alpha = 0.11): string {
+                $tr = (int) round(255 * (1 - $alpha) + $r * $alpha);
+                $tg = (int) round(255 * (1 - $alpha) + $g * $alpha);
+                $tb = (int) round(255 * (1 - $alpha) + $b * $alpha);
+                return sprintf('#%02x%02x%02x', $tr, $tg, $tb);
+            };
+
+            $headingcolor = $normalisecolour($company->headingcolor);
+            $maincolor = $normalisecolour($company->maincolor);
+            $linkcolor = $normalisecolour($company->linkcolor);
+
+            if ($isedutortheme) {
+                $vars = [];
+
+                // If headingcolor is empty but maincolor is dark and linkcolor is set, treat maincolor as primary header colour.
+                if (!$headingcolor && $maincolor && $linkcolor) {
+                    [$mr, $mg, $mb] = $colourchannels($maincolor);
+                    if ($luminanceof($mr, $mg, $mb) < 0.35) {
+                        $headingcolor = $maincolor;
+                        $maincolor = '';
+                    }
+                }
+
+                // If linkcolor is empty but maincolor is a vibrant/medium accent (not a pale tint), use maincolor as accent.
+                if (!$linkcolor && $maincolor) {
+                    [$mr, $mg, $mb] = $colourchannels($maincolor);
+                    if ($luminanceof($mr, $mg, $mb) < 0.72) {
+                        $linkcolor = $maincolor;
+                        $maincolor = '';
+                    }
+                }
+
+                if ($headingcolor) {
+                    [$hr, $hg, $hb] = $colourchannels($headingcolor);
+                    $headertext = $luminanceof($hr, $hg, $hb) > 0.32 ? '#1e293b' : '#ffffff';
+                    $vars[] = '--edutor-header: ' . $headingcolor;
+                    $vars[] = '--edutor-navy: ' . $headingcolor;
+                    $vars[] = '--edutor-header-text: ' . $headertext;
+                }
+
+                if ($linkcolor) {
+                    [$lr, $lg, $lb] = $colourchannels($linkcolor);
+                    $autotint = $softtintof($lr, $lg, $lb, 0.11);
+                    $vars[] = '--edutor-primary: ' . $linkcolor;
+                    $vars[] = '--edutor-primary-rgb: ' . $lr . ', ' . $lg . ', ' . $lb;
+                    $vars[] = '--bs-primary: ' . $linkcolor;
+                    $vars[] = '--bs-primary-rgb: ' . $lr . ', ' . $lg . ', ' . $lb;
+                    $vars[] = '--bs-link-color: ' . $linkcolor;
+                    if (!$maincolor) {
+                        $vars[] = '--edutor-secondary: ' . $autotint;
+                        $vars[] = '--edutor-accent: ' . $autotint;
+                    }
+                }
+
+                if ($maincolor) {
+                    [$mr, $mg, $mb] = $colourchannels($maincolor);
+                    // If user picked a saturated colour in maincolor instead of a pale tint, soften it automatically.
+                    $tint = $luminanceof($mr, $mg, $mb) >= 0.72 ? $maincolor : $softtintof($mr, $mg, $mb, 0.12);
+                    $vars[] = '--edutor-secondary: ' . $tint;
+                    $vars[] = '--edutor-accent: ' . $tint;
+                }
+
+                if (!empty($vars)) {
+                    $css .= ':root {' . implode('; ', $vars) . ';} ';
+                }
+            } else {
+                if ($linkcolor) {
+                    $css .= 'a {color: ' . $linkcolor . '} ';
+                }
+                if ($headingcolor) {
+                    $css .= '.navbar {background-color: ' . $headingcolor . '!important} ';
+                }
+                if ($maincolor) {
+                    $css .= 'body, #nav-drawer {background-color: ' . $maincolor . '!important} ';
+                }
             }
 
             $css .= $company->customcss;
+
+            if ($headingcolor) {
+                if ($isedutortheme) {
+                    $css .= "\n" . 'body nav.navbar.edutor-topbar, body nav.navbar.bg-body, body nav.navbar.fixed-top, body .navbar.edutor-topbar.bg-body {background-color: var(--edutor-header) !important; background-image: none !important; color: var(--edutor-header-text) !important;} ';
+                } else {
+                    $css .= "\n" . 'body nav.navbar, body nav.navbar.bg-body, body nav.navbar.fixed-top {background-color: ' . $headingcolor . ' !important;} ';
+                }
+            }
         }
 
         $output = parent::standard_head_html();
+
+        if ($isedutortheme) {
+            $activefolder = is_dir($CFG->dirroot . '/theme/dshumilah') ? 'dshumilah' : 'edutor';
+            $edutorcsspath = $CFG->dirroot . '/theme/' . $activefolder . '/style/' . $activefolder . '.css';
+            $edutorcssver = is_readable($edutorcsspath) ? filemtime($edutorcsspath) : time();
+            $output .= '<link rel="stylesheet" href="' . $CFG->wwwroot . '/theme/' . $activefolder . '/style/' . $activefolder . '.css?v=' . $edutorcssver . '" />';
+        }
 
         if ($css) {
             $output .= '<style>' . $css . '</style>';

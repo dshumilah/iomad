@@ -1,0 +1,98 @@
+{{!
+    @template theme_boost/login
+
+    Dshumilah split hero login page template with institution-dependent landing background image.
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+
+<div id="page-wrapper" class="dshumilah-login-shell" style="--dshumilah-login-bg: url('{{{ landingimageurl }}}');">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    <div class="dshumilah-login-backdrop" aria-hidden="true"></div>
+    <div class="dshumilah-login-wave-bl" aria-hidden="true"></div>
+    <div class="dshumilah-login-wave-br" aria-hidden="true"></div>
+
+    <div id="page" class="container-fluid dshumilah-login-stage">
+        <div id="page-content" class="dshumilah-login-grid">
+            <section class="dshumilah-login-hero" aria-label="{{institutionname}}">
+                <div class="dshumilah-login-brand">
+                    {{#hascompanylogo}}
+                        <img src="{{{companylogourl}}}" alt="{{institutionname}}" class="dshumilah-login-company-logo" />
+                        <div class="dshumilah-login-brand-divider" aria-hidden="true"></div>
+                        <div class="dshumilah-login-brand-text">
+                            <span class="dshumilah-login-brand-line1">{{brandprefix}}<span class="dshumilah-login-accent">{{brandaccent}}</span></span>
+                            <span class="dshumilah-login-brand-line2">{{brandsubtitle}}</span>
+                        </div>
+                    {{/hascompanylogo}}
+                    {{^hascompanylogo}}
+                        <span class="dshumilah-login-emblem" aria-hidden="true">
+                            <span class="dshumilah-login-emblem-inner">{{brandletter}}</span>
+                        </span>
+                        <div class="dshumilah-login-brand-divider" aria-hidden="true"></div>
+                        <div class="dshumilah-login-brand-text">
+                            <span class="dshumilah-login-brand-line1">{{brandprefix}}<span class="dshumilah-login-accent">{{brandaccent}}</span></span>
+                            <span class="dshumilah-login-brand-line2">{{brandsubtitle}}</span>
+                        </div>
+                    {{/hascompanylogo}}
+                </div>
+
+                <h1 class="dshumilah-login-headline">
+                    <span>Learn</span>
+                    <span class="dshumilah-login-pipe" aria-hidden="true">|</span>
+                    <span class="dshumilah-login-accent">Build</span>
+                    <span class="dshumilah-login-pipe" aria-hidden="true">|</span>
+                    <span>Innovate</span>
+                </h1>
+
+                <p class="dshumilah-login-tagline">
+                    Access your courses, resources, and learning tools anytime, anywhere.
+                </p>
+                <div class="dshumilah-login-accent-bar" aria-hidden="true"></div>
+
+                <div class="dshumilah-login-features">
+                    <div class="dshumilah-feature-pill">
+                        <span class="dshumilah-feature-icon" aria-hidden="true"><i class="fa fa-graduation-cap"></i></span>
+                        <span class="dshumilah-feature-label">Online<br>Courses</span>
+                    </div>
+                    <div class="dshumilah-feature-pill">
+                        <span class="dshumilah-feature-icon" aria-hidden="true"><i class="fa fa-layer-group fa-cubes"></i></span>
+                        <span class="dshumilah-feature-label">Learning<br>Resources</span>
+                    </div>
+                    <div class="dshumilah-feature-pill">
+                        <span class="dshumilah-feature-icon" aria-hidden="true"><i class="fa fa-users"></i></span>
+                        <span class="dshumilah-feature-label">Collaboration</span>
+                    </div>
+                    <div class="dshumilah-feature-pill">
+                        <span class="dshumilah-feature-icon" aria-hidden="true"><i class="fa fa-chart-line fa-signal"></i></span>
+                        <span class="dshumilah-feature-label">Track<br>Progress</span>
+                    </div>
+                </div>
+            </section>
+
+            <main id="region-main-box" class="dshumilah-login-card-col">
+                <div id="region-main">
+                    <div class="login-wrapper">
+                        <div class="login-container dshumilah-login-card" data-institution="{{institutionname}}">
+                            <div class="dshumilah-card-corner-wave" aria-hidden="true"></div>
+                            <div class="dshumilah-card-bottom-wave" aria-hidden="true"></div>
+                            {{{ output.main_content }}}
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() {
+  M.util.js_complete('theme_boost/loader');
+});
+{{/js}}

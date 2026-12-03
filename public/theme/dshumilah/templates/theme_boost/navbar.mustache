@@ -1,0 +1,54 @@
+{{!
+    @template theme_boost/navbar
+
+    Dshumilah top navbar template with split GIFTECH INNOVATORS wordmark and right user controls.
+}}
+<nav class="navbar fixed-top bg-body navbar-expand edutor-topbar" aria-label="{{#str}}sitemenubar, admin{{/str}}">
+    <div class="container-fluid px-3 px-md-4">
+        <button class="navbar-toggler aabtn d-block d-md-none px-1 my-1 border-0" data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-primary">
+            <span class="navbar-toggler-icon"></span>
+            <span class="visually-hidden">{{#str}}sidepanel, core{{/str}}</span>
+        </button>
+
+        <a href="{{{ config.homeurl }}}" class="navbar-brand d-flex align-items-center m-0 me-4 p-0 aabtn edutor-brand">
+            {{# output.should_display_navbar_logo }}
+                <img src="{{output.get_compact_logo_url}}" class="logo me-2" alt="{{sitename}}">
+            {{/ output.should_display_navbar_logo }}
+            {{^ output.should_display_navbar_logo }}
+                <span class="edutor-brand-emblem" aria-hidden="true">
+                    <span class="edutor-brand-emblem-inner">{{brandletter}}</span>
+                </span>
+            {{/ output.should_display_navbar_logo }}
+            <span class="edutor-brand-wordmark">
+                <span class="edutor-brand-line1">{{brandprefix}}<span class="edutor-brand-accent">{{brandaccent}}</span></span>
+                <span class="edutor-brand-line2">{{brandsubtitle}}</span>
+            </span>
+        </a>
+
+        {{# output.page_heading_menu}}
+            <ul class="navbar-nav d-none d-md-flex my-1 px-1">
+                {{{ output.page_heading_menu }}}
+            </ul>
+        {{/output.page_heading_menu}}
+
+        <div id="usernavigation" class="navbar-nav ms-auto h-100 align-items-center">
+            {{# output.search_box }}
+                {{{ output.search_box }}}
+                <div class="divider border-start h-75 align-self-center mx-1"></div>
+            {{/output.search_box}}
+            {{#langmenu}}
+                {{> theme_boost/language_menu }}
+                <div class="divider border-start h-75 align-self-center mx-1"></div>
+            {{/langmenu}}
+            {{{ output.navbar_plugin_output }}}
+            <div class="d-flex align-items-stretch usermenu-container" data-region="usermenu">
+                {{#usermenu}}
+                    {{> core/user_menu }}
+                {{/usermenu}}
+            </div>
+            {{{ output.edit_switch }}}
+        </div>
+    </div>
+</nav>
+
+{{> theme_boost/primary-drawer-mobile }}

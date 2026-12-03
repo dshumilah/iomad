@@ -1,0 +1,2055 @@
+/* Edutor theme styling dependent on IOMAD Primary (--edutor-header) and Secondary (--edutor-primary / --edutor-secondary) colours. */
+:root {
+    --edutor-font: Inter, "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --edutor-header: #ffffff;
+    --edutor-header-text: #0f172a;
+    --edutor-header-border: #eef2f6;
+    --edutor-header-divider: rgba(100, 116, 139, 0.22);
+    --edutor-header-accent: var(--edutor-primary);
+    --edutor-sidebar-bg: #ffffff;
+    --edutor-sidebar-text: #0f172a;
+    --edutor-sidebar-border: #f1f5f9;
+    --edutor-sidebar-hover-bg: var(--edutor-active-tab-bg, var(--edutor-secondary));
+    --edutor-sidebar-active-bg: var(--edutor-active-tab-bg, var(--edutor-secondary));
+    --edutor-sidebar-active-text: var(--edutor-active-tab, var(--edutor-primary));
+    --edutor-sidebar-decor-bg: var(--edutor-secondary);
+    --edutor-navy: #1e2454;
+    --edutor-ink: #0f172a;
+    --edutor-muted: #64748b;
+    --edutor-primary: #ea580c;
+    --edutor-primary-rgb: 234, 88, 12;
+    --edutor-secondary: #fff1eb;
+    --edutor-accent: var(--edutor-secondary);
+    --edutor-icon-color: var(--edutor-primary);
+    --edutor-icon-bg: var(--edutor-secondary);
+    --edutor-active-tab: var(--edutor-primary);
+    --edutor-active-tab-bg: var(--edutor-secondary);
+    --edutor-line: #e8edf3;
+    --edutor-surface: #ffffff;
+    --edutor-canvas: #fafafa;
+    --edutor-radius: 16px;
+    --edutor-topbar-height: 68px;
+    --edutor-sidebar-width: 248px;
+    --bs-primary: var(--edutor-primary);
+    --bs-primary-rgb: 234, 88, 12;
+    --bs-secondary: #64748b;
+    --bs-secondary-rgb: 100, 116, 139;
+    --bs-link-color: var(--edutor-primary);
+    --bs-link-hover-color: var(--edutor-primary);
+}
+
+body {
+    font-family: var(--edutor-font);
+    color: var(--edutor-ink);
+    background: #ffffff;
+}
+
+/* Top Navbar (uses company headingcolor via --edutor-header) */
+.navbar.edutor-topbar,
+.navbar {
+    height: var(--edutor-topbar-height);
+    min-height: var(--edutor-topbar-height);
+    color: var(--edutor-header-text);
+    background-color: var(--edutor-header) !important;
+    border-bottom: 1px solid var(--edutor-header-border);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.navbar.bg-body {
+    --bs-navbar-color: var(--edutor-header-text);
+    --bs-navbar-hover-color: var(--edutor-header-text);
+    --bs-navbar-active-color: var(--edutor-header-text);
+    background-color: var(--edutor-header) !important;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .usermenu .dropdown-toggle,
+.navbar .popover-region-toggle,
+.navbar .popover-region-container-toggle,
+.navbar #usernavigation .nav-link,
+.navbar #usernavigation > .dropdown > .dropdown-toggle,
+.navbar #usernavigation .dropdown > .dropdown-toggle,
+.navbar #usernavigation .btn-link,
+.navbar #usernavigation .action-menu-trigger a,
+.navbar #usernavigation .action-menu-trigger button,
+.navbar #usernavigation .icon,
+.navbar .editmode-switch-form,
+.navbar .editmode-switch-form label {
+    color: var(--edutor-header-text) !important;
+    font-weight: 600;
+}
+
+/* Keep dropdown menus opened from the navbar readable (dark text on white menu surface) */
+.navbar .dropdown-menu,
+.navbar .dropdown-menu a,
+.navbar .dropdown-menu .dropdown-item,
+.navbar .dropdown-menu .icon {
+    color: #0f172a !important;
+}
+
+.navbar .dropdown-menu .dropdown-item:hover,
+.navbar .dropdown-menu .dropdown-item:focus {
+    background-color: var(--edutor-secondary);
+    color: var(--edutor-primary) !important;
+}
+
+.edutor-brand {
+    gap: 12px;
+    text-decoration: none;
+}
+
+.edutor-brand .logo {
+    max-height: 44px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.edutor-brand-emblem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #0f172a;
+    box-shadow: inset 0 0 0 2px #ffffff, 0 2px 6px rgba(15, 23, 42, 0.08);
+    flex-shrink: 0;
+}
+
+.edutor-brand-emblem-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px dashed var(--edutor-primary);
+    color: #0f172a;
+    font-size: 1.05rem;
+    font-weight: 900;
+}
+
+.edutor-brand-wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.edutor-brand-line1 {
+    font-size: 1.28rem;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    color: var(--edutor-header-text);
+    text-transform: uppercase;
+}
+
+.edutor-brand-accent {
+    color: var(--edutor-header-accent, var(--edutor-primary));
+}
+
+.edutor-brand-line2 {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: var(--edutor-header-text);
+    opacity: 0.88;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+/* Notification bell dot in Secondary/Accent colour */
+.navbar .count-container {
+    background-color: var(--edutor-primary) !important;
+    color: #ffffff !important;
+    border-radius: 999px;
+}
+
+/* Circular user avatar badge (AU) with soft tint & border */
+.navbar .userinitials {
+    background-color: var(--edutor-secondary) !important;
+    color: var(--edutor-primary) !important;
+    border: 1.5px solid rgba(var(--edutor-primary-rgb, 234, 88, 12), 0.35);
+    font-weight: 800;
+    font-size: 0.85rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    margin: 0;
+}
+
+.navbar #usernavigation .usermenu-container,
+.navbar #usernavigation .editmode-switch-form {
+    padding-left: 14px;
+    margin-left: 10px;
+    border-left: 1px solid var(--edutor-header-divider);
+}
+
+/* Fixed Left Vertical Sidebar (uses company bgcolor_header via --edutor-sidebar-bg) */
+.edutor-sidebar {
+    position: fixed;
+    top: var(--edutor-topbar-height);
+    left: 0;
+    bottom: 0;
+    width: var(--edutor-sidebar-width);
+    padding: 20px 14px;
+    background: var(--edutor-sidebar-bg) !important;
+    border-right: 1px solid var(--edutor-sidebar-border);
+    z-index: 1015;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.edutor-sidebar-nav {
+    position: relative;
+    z-index: 2;
+}
+
+.edutor-sidebar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.edutor-sidebar-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    color: var(--edutor-sidebar-text) !important;
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.edutor-sidebar-link:hover,
+.edutor-sidebar-link:focus-visible {
+    background-color: var(--edutor-sidebar-hover-bg) !important;
+    color: var(--edutor-sidebar-active-text) !important;
+    text-decoration: none !important;
+}
+
+.edutor-sidebar-link.active {
+    background-color: var(--edutor-sidebar-active-bg) !important;
+    color: var(--edutor-sidebar-active-text) !important;
+    font-weight: 700;
+}
+
+/* Left vertical accent bar on active sidebar item matching screenshot */
+.edutor-sidebar-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background-color: var(--edutor-active-tab, var(--edutor-primary));
+}
+
+.edutor-nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    font-size: 1.05rem;
+    color: currentColor;
+    flex-shrink: 0;
+}
+
+/* Decorative bottom-left double-arc wave */
+.edutor-sidebar-decor {
+    position: absolute;
+    bottom: -85px;
+    left: -65px;
+    width: 215px;
+    height: 215px;
+    border-radius: 50%;
+    background: var(--edutor-sidebar-decor-bg);
+    box-shadow: 0 0 0 32px rgba(var(--edutor-primary-rgb, 234, 88, 12), 0.05);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Main Content Area offset for Left Sidebar */
+@media (min-width: 768px) {
+    #page.drawers.has-edutor-sidebar {
+        position: relative;
+        overflow-x: hidden;
+        margin-left: var(--edutor-sidebar-width);
+        margin-top: var(--edutor-topbar-height);
+        padding-left: 2.25rem;
+        padding-right: 2.25rem;
+        background-color: var(--edutor-canvas);
+        min-height: calc(100vh - var(--edutor-topbar-height));
+    }
+
+    /* Decorative top-right soft peach quarter-circle arc on main canvas */
+    #page.drawers.has-edutor-sidebar::before {
+        content: "";
+        position: absolute;
+        top: -85px;
+        right: -70px;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: var(--edutor-secondary);
+        box-shadow: 0 0 0 28px rgba(var(--edutor-primary-rgb, 234, 88, 12), 0.04);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    #page.drawers.has-edutor-sidebar.show-drawer-left {
+        margin-left: calc(var(--edutor-sidebar-width) + 285px);
+    }
+
+    .edutor-app-shell #theme_boost-drawers-courseindex {
+        left: var(--edutor-sidebar-width);
+        top: var(--edutor-topbar-height);
+        height: calc(100vh - var(--edutor-topbar-height));
+    }
+}
+
+body.limitedwidth #page.drawers .main-inner,
+#page.drawers .main-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px !important;
+    width: 100%;
+    margin-top: 0 !important;
+    padding-top: 1.5rem !important;
+    background: transparent !important;
+}
+
+/* Hide right block drawer toggle on dashboard & frontpage unless editing */
+.pagelayout-mydashboard:not(.editing) .drawer-right-toggle,
+.pagelayout-frontpage:not(.editing) .drawer-right-toggle,
+#page-blocks-iomad_company_admin-index:not(.editing) .drawer-right-toggle {
+    display: none !important;
+}
+
+/* Greeting Header ("DASHBOARD" / "Hi, Admin! 👋") */
+.edutor-dashboard-greeting {
+    padding: 0.15rem 0 1.25rem;
+}
+
+.edutor-greeting-eyebrow {
+    color: var(--edutor-primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+}
+
+.edutor-greeting-title {
+    margin: 0;
+    color: var(--edutor-ink);
+    font-size: 2.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.edutor-greeting-accent {
+    color: var(--edutor-primary);
+}
+
+.edutor-greeting-wave {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 1.9rem;
+}
+
+.pagelayout-mydashboard #page-header,
+.pagelayout-frontpage #page-header,
+#page-blocks-iomad_company_admin-index #page-header {
+    display: none !important;
+}
+
+/* Secondary Navigation Card Bar (Home | Settings | Participants | Reports | Question banks | More) */
+.secondary-navigation {
+    max-width: 1240px !important;
+    margin: 0 0 1.75rem !important;
+    padding: 0 18px !important;
+    background: #ffffff !important;
+    border: 1px solid #edf2f7 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.035) !important;
+}
+
+.secondary-navigation .navigation {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.secondary-navigation .moremenu {
+    height: auto !important;
+}
+
+.secondary-navigation .nav-tabs {
+    border-bottom: 0 !important;
+    gap: 6px 22px;
+}
+
+.secondary-navigation .nav-tabs .nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: 52px !important;
+    padding: 0 6px !important;
+    border: 0 !important;
+    border-bottom: 3px solid transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--edutor-ink) !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+}
+
+.secondary-navigation .nav-tabs .nav-link:hover,
+.secondary-navigation .nav-tabs .nav-link:focus-visible {
+    color: var(--edutor-active-tab, var(--edutor-primary)) !important;
+    background: transparent !important;
+}
+
+.secondary-navigation .nav-tabs .nav-link.active {
+    color: var(--edutor-active-tab, var(--edutor-primary)) !important;
+    border-bottom-color: var(--edutor-active-tab, var(--edutor-primary)) !important;
+    font-weight: 700 !important;
+}
+
+.secondary-navigation .nav-tabs .nav-item[data-key="coursehome"] > .nav-link::before,
+.secondary-navigation .nav-tabs .nav-item[data-key="siteadminnode"] > .nav-link::before {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", FontAwesome !important;
+    content: "\f015";
+    font-weight: 900 !important;
+}
+
+.secondary-navigation .nav-tabs .nav-item[data-key="editsettings"] > .nav-link::before {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", FontAwesome !important;
+    content: "\f013";
+    font-weight: 900 !important;
+}
+
+.secondary-navigation .nav-tabs .nav-item[data-key="participants"] > .nav-link::before,
+.secondary-navigation .nav-tabs .nav-item[data-key="users"] > .nav-link::before {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", FontAwesome !important;
+    content: "\f0c0";
+    font-weight: 900 !important;
+}
+
+.secondary-navigation .nav-tabs .nav-item[data-key="coursereports"] > .nav-link::before,
+.secondary-navigation .nav-tabs .nav-item[data-key="reports"] > .nav-link::before {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", FontAwesome !important;
+    content: "\f080";
+    font-weight: 900 !important;
+}
+
+.secondary-navigation .nav-tabs .nav-item[data-key="questionbank"] > .nav-link::before,
+.secondary-navigation .nav-tabs .nav-item[data-key="contentbank"] > .nav-link::before {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", FontAwesome !important;
+    content: "\f1c0";
+    font-weight: 900 !important;
+}
+
+.secondary-navigation .nav-tabs .dropdownmoremenu > .dropdown-toggle::before {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", FontAwesome !important;
+    content: "\f141";
+    font-weight: 900 !important;
+    margin-right: 4px;
+}
+
+/* IOMAD Company Selector Bar & Floating Search Dropdown */
+#page-blocks-iomad_company_admin-index .row.border.border-secondary.rounded,
+.block_iomad_company_admin .row.border.border-secondary.rounded,
+.edutor-company-selector-bar {
+    position: relative;
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0 0 1.75rem !important;
+    padding: 14px 22px !important;
+    background: #ffffff !important;
+    border: 1px solid #edf2f7 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035) !important;
+    overflow: visible !important;
+}
+
+.edutor-company-bar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--edutor-secondary);
+    color: var(--edutor-primary);
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.edutor-native-company-form-hidden {
+    display: none !important;
+}
+
+.edutor-company-combobox {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.edutor-company-combobox-label {
+    color: var(--edutor-ink);
+    font-size: 0.94rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.edutor-company-combobox-control {
+    position: relative;
+}
+
+.edutor-company-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 315px;
+    height: 44px;
+    padding: 0 14px 0 8px;
+    background: #ffffff;
+    border: 1.5px solid var(--edutor-header);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.edutor-company-trigger:hover,
+.edutor-company-combobox.is-open .edutor-company-trigger {
+    box-shadow: 0 0 0 3px rgba(35, 39, 90, 0.08);
+}
+
+.edutor-company-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--edutor-secondary);
+    color: var(--edutor-primary);
+    font-size: 0.88rem;
+    font-weight: 700;
+    max-width: 245px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.edutor-company-chip-remove {
+    font-size: 1rem;
+    line-height: 1;
+    opacity: 0.85;
+}
+
+.edutor-company-chevron {
+    color: var(--edutor-ink);
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+/* Floating Company Dropdown Popover */
+.edutor-company-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 345px;
+    max-width: 88vw;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14);
+    z-index: 1080;
+}
+
+.edutor-company-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    margin-bottom: 8px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+}
+
+.edutor-company-search-icon {
+    color: #64748b;
+    font-size: 0.92rem;
+}
+
+.edutor-company-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--edutor-ink);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.edutor-company-search-clear {
+    border: 0;
+    background: transparent;
+    color: #64748b;
+    font-size: 1.15rem;
+    line-height: 1;
+    padding: 0 2px;
+    cursor: pointer;
+}
+
+.edutor-company-list {
+    max-height: 250px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.edutor-company-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.edutor-company-option:hover,
+.edutor-company-option.is-highlighted {
+    background: var(--edutor-secondary);
+}
+
+.edutor-company-option-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #eef2f6;
+    color: var(--edutor-ink);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.edutor-company-option:hover .edutor-company-option-badge,
+.edutor-company-option.is-highlighted .edutor-company-option-badge {
+    background: rgba(var(--edutor-primary-rgb, 234, 88, 12), 0.14);
+    color: var(--edutor-primary);
+}
+
+.edutor-company-option-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.edutor-company-option-title {
+    color: var(--edutor-ink);
+    font-size: 0.89rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.edutor-company-option-sub {
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.edutor-company-option-check {
+    color: var(--edutor-primary);
+    font-size: 0.9rem;
+    margin-left: auto;
+    padding-left: 6px;
+}
+
+.edutor-company-empty {
+    padding: 12px;
+    color: #64748b;
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+/* "Show suspended companies?" soft pill button */
+#page-blocks-iomad_company_admin-index .row.border.border-secondary.rounded .singlebutton .btn,
+.block_iomad_company_admin .row.border.border-secondary.rounded .singlebutton .btn,
+.edutor-company-selector-bar .singlebutton .btn {
+    min-height: 40px;
+    padding: 0 20px !important;
+    color: var(--edutor-ink) !important;
+    background: #e8ecf2 !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+#page-blocks-iomad_company_admin-index .row.border.border-secondary.rounded .singlebutton .btn:hover,
+.block_iomad_company_admin .row.border.border-secondary.rounded .singlebutton .btn:hover,
+.edutor-company-selector-bar .singlebutton .btn:hover {
+    background: #dbe2ec !important;
+    color: var(--edutor-header) !important;
+}
+
+/* IOMAD Admin Tabs & 3-Column Horizontal Card Grid */
+.iomad_company_admin {
+    --im-brand: var(--edutor-primary, #ea580c);
+    --im-brand-tint: var(--edutor-secondary, #fff1eb);
+    --im-ink: var(--edutor-ink, #1e2454);
+    --im-muted: #475569;
+    --im-line: #edf2f7;
+    --im-surface: #ffffff;
+    --im-radius: 16px;
+    display: block !important;
+    min-width: 0;
+}
+
+#page-blocks-iomad_company_admin-index #region-main,
+.pagelayout-mydashboard #region-main {
+    max-width: 1220px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#page-blocks-iomad_company_admin-index .block_iomad_company_admin,
+.pagelayout-mydashboard .block_iomad_company_admin {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+.pagelayout-mydashboard .block_iomad_company_admin .card-body {
+    padding: 0 !important;
+}
+
+/* Horizontal underline tab bar */
+#page-blocks-iomad_company_admin-index .iomad_company_admin > .nav-tabs,
+.pagelayout-mydashboard .iomad_company_admin > .nav-tabs,
+.iomad_company_admin > .nav-tabs {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 2px 26px !important;
+    margin: 0 0 1.5rem !important;
+    padding: 0 4px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+}
+
+.iomad_company_admin > .nav-tabs .nav-item {
+    margin: 0 !important;
+}
+
+.iomad_company_admin > .nav-tabs .nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    min-height: 44px !important;
+    padding: 8px 4px 10px !important;
+    margin-bottom: -1px !important;
+    border: 0 !important;
+    border-bottom: 3px solid transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--im-ink) !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.iomad_company_admin > .nav-tabs .nav-link .fa {
+    font-size: 1rem;
+    color: var(--im-ink);
+    transition: color 0.15s ease;
+}
+
+.iomad_company_admin > .nav-tabs .nav-link:hover,
+.iomad_company_admin > .nav-tabs .nav-link:focus-visible {
+    color: var(--edutor-active-tab, var(--im-brand)) !important;
+    background: transparent !important;
+}
+
+.iomad_company_admin > .nav-tabs .nav-link:hover .fa {
+    color: var(--edutor-active-tab, var(--im-brand)) !important;
+}
+
+.iomad_company_admin > .nav-tabs .nav-link.active {
+    color: var(--edutor-active-tab, var(--im-brand)) !important;
+    border-bottom-color: var(--edutor-active-tab, var(--im-brand)) !important;
+    background: transparent !important;
+    font-weight: 700 !important;
+}
+
+.iomad_company_admin > .nav-tabs .nav-link.active .fa {
+    color: var(--edutor-active-tab, var(--im-brand)) !important;
+}
+
+/* 3-Column HORIZONTAL Action Cards Grid matching screenshot */
+.iomad_company_admin .iomadlink_container {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.iomad_company_admin .iomadlink_container .clearfix {
+    display: none !important;
+}
+
+#page-blocks-iomad_company_admin-index .iomad_company_admin .tab-pane.active.iomadlink_container,
+.pagelayout-mydashboard .iomad_company_admin .tab-pane.active.iomadlink_container,
+.iomad_company_admin .tab-pane.active.iomadlink_container {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px 22px !important;
+}
+
+.iomad_company_admin .iomadlink_container > a {
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    color: var(--im-ink) !important;
+    text-decoration: none !important;
+}
+
+.iomad_company_admin .iomadlink_container .iomadlink,
+.iomad_company_admin .iomadlink_container .iomadlinkreports {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    height: 100% !important;
+    width: 100% !important;
+    min-height: 86px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 18px 22px !important;
+    text-align: left !important;
+    background: var(--im-surface) !important;
+    border: 1px solid #edf2f7 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03) !important;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.iomad_company_admin .iomadlink_container a:hover .iomadlink,
+.iomad_company_admin .iomadlink_container a:focus-visible .iomadlink,
+.iomad_company_admin .iomadlink_container a:hover .iomadlinkreports,
+.iomad_company_admin .iomadlink_container a:focus-visible .iomadlinkreports {
+    transform: translateY(-2px);
+    border-color: var(--edutor-icon-color, var(--im-brand)) !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07) !important;
+}
+
+.iomad_company_admin .iomadlink_container .iomadicon {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    border-radius: 12px !important;
+    background: var(--edutor-icon-bg, var(--im-brand-tint)) !important;
+}
+
+.iomad_company_admin .iomadlink_container .iomadicon .fa-topic {
+    margin: 0 !important;
+    color: var(--edutor-icon-color, var(--im-brand)) !important;
+    font-size: 20px !important;
+}
+
+.iomad_company_admin .iomadlink_container .iomadicon .fa-action {
+    position: absolute !important;
+    right: -4px !important;
+    bottom: -4px !important;
+    width: 19px !important;
+    height: 19px !important;
+    margin: 0 !important;
+    border: 1.5px solid var(--edutor-icon-color, var(--im-brand)) !important;
+    border-radius: 50% !important;
+    color: var(--edutor-icon-color, var(--im-brand)) !important;
+    background: var(--edutor-icon-bg, var(--im-brand-tint)) !important;
+    font-size: 9px !important;
+    line-height: 16px !important;
+    text-align: center !important;
+}
+
+.iomad_company_admin .iomadlink_container .actiondescription {
+    color: var(--im-ink) !important;
+    font-size: 0.96rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+}
+
+/* General Buttons & Cards */
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--edutor-primary);
+    border-color: var(--edutor-primary);
+}
+
+a,
+.text-primary {
+    color: var(--edutor-primary);
+}
+
+.card,
+.block,
+.coursebox,
+.dashboard-card {
+    border: 1px solid var(--edutor-line);
+    border-radius: var(--edutor-radius);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+/* Company course management table adjustments */
+#page-blocks-iomad_company_admin-iomad_courses_form #region-main {
+    max-width: 1600px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+#page-blocks-iomad_company_admin-iomad_courses_form .controlitems {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 1rem;
+    padding: 14px 16px;
+    border: 1px solid var(--edutor-line);
+    border-radius: var(--edutor-radius);
+    background: var(--edutor-surface);
+}
+
+#page-blocks-iomad_company_admin-iomad_courses_form .iomadclear:not(.controlitems) {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--edutor-line);
+    border-radius: var(--edutor-radius);
+    background: var(--edutor-surface);
+}
+
+#page-blocks-iomad_company_admin-iomad_courses_form #iomad_courses_table {
+    width: 100%;
+    min-width: 1120px;
+    margin: 0;
+    border: 0;
+}
+
+/* Available Courses Catalog (Frontpage / Home) */
+.pagelayout-frontpage #region-main {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.edutor-catalog-section {
+    margin-top: 0.25rem;
+}
+
+.edutor-catalog-header {
+    margin-bottom: 1.15rem;
+}
+
+.edutor-catalog-title {
+    margin: 0 0 0.25rem;
+    color: var(--edutor-ink);
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.edutor-catalog-title-accent {
+    color: var(--edutor-primary);
+}
+
+.edutor-catalog-subtitle {
+    margin: 0;
+    color: #475569;
+    font-size: 0.94rem;
+    font-weight: 500;
+}
+
+.edutor-catalog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 1.35rem;
+}
+
+.edutor-catalog-search {
+    position: relative;
+    flex: 1 1 310px;
+    display: flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+}
+
+.edutor-catalog-search-icon {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-right: 10px;
+}
+
+.edutor-catalog-search-input {
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--edutor-ink);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.edutor-catalog-filter {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+}
+
+.edutor-catalog-filter-icon {
+    color: var(--edutor-ink);
+    font-size: 0.92rem;
+    margin-right: 8px;
+}
+
+.edutor-catalog-select {
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--edutor-ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding-right: 18px;
+    cursor: pointer;
+}
+
+.edutor-catalog-view-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-left: auto;
+}
+
+.edutor-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 38px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--edutor-ink);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.edutor-view-btn.active {
+    background: var(--edutor-primary);
+    color: #ffffff;
+}
+
+.edutor-catalog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.edutor-catalog-list.is-compact-view {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.edutor-course-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 24px;
+    background: #ffffff;
+    border: 1px solid #edf2f7;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.edutor-course-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--edutor-primary-rgb, 234, 88, 12), 0.35);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+}
+
+.edutor-catalog-list.is-compact-view .edutor-course-card {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.edutor-course-thumb-link {
+    display: block;
+    flex: 0 0 210px;
+    width: 210px;
+    height: 124px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.edutor-catalog-list.is-compact-view .edutor-course-thumb-link {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 150px;
+}
+
+.edutor-course-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.edutor-course-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.edutor-course-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 12px;
+    margin-bottom: 8px;
+    border-radius: 999px;
+    background: var(--edutor-secondary);
+    color: var(--edutor-primary);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.edutor-course-name {
+    margin: 0 0 6px;
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.edutor-course-name a {
+    color: var(--edutor-ink) !important;
+    text-decoration: none !important;
+}
+
+.edutor-course-name a:hover {
+    color: var(--edutor-primary) !important;
+}
+
+.edutor-course-summary {
+    margin: 0 0 12px;
+    color: #475569;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.edutor-course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    color: var(--edutor-ink);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.edutor-course-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.edutor-meta-accent {
+    color: var(--edutor-primary);
+}
+
+.edutor-course-meta-sep {
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+.edutor-course-aside {
+    flex: 0 0 300px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-left: 24px;
+    border-left: 1px solid #eef2f6;
+}
+
+.edutor-catalog-list.is-compact-view .edutor-course-aside {
+    flex: 0 0 auto;
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: 0;
+    border-top: 1px solid #eef2f6;
+}
+
+.edutor-course-progress-wrap {
+    flex: 1 1 130px;
+    min-width: 115px;
+}
+
+.edutor-course-progress-label {
+    color: var(--edutor-ink);
+    font-size: 0.84rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.edutor-course-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.edutor-course-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--edutor-primary);
+}
+
+.edutor-course-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 122px;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.edutor-course-cta-continue {
+    background: #ffffff;
+    color: var(--edutor-primary) !important;
+    border: 1.5px solid var(--edutor-primary);
+}
+
+.edutor-course-cta-continue:hover {
+    background: var(--edutor-secondary);
+    color: var(--edutor-primary) !important;
+}
+
+.edutor-course-cta-enroll {
+    background: var(--edutor-primary);
+    color: #ffffff !important;
+    border: 1.5px solid var(--edutor-primary);
+}
+
+.edutor-course-cta-enroll:hover {
+    filter: brightness(0.94);
+    color: #ffffff !important;
+}
+
+@media (max-width: 992px) {
+    .edutor-course-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .edutor-course-thumb-link {
+        width: 100%;
+        flex: 0 0 auto;
+        height: 165px;
+    }
+
+    .edutor-course-aside {
+        flex: 0 0 auto;
+        padding-left: 0;
+        padding-top: 14px;
+        border-left: 0;
+        border-top: 1px solid #eef2f6;
+    }
+
+    .edutor-catalog-list.is-compact-view {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Modern Institution-Aware Split Hero Login Page */
+body.pagelayout-login {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #eef3f9;
+    overflow-x: hidden;
+}
+
+.dshumilah-login-shell {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    background-image: var(--dshumilah-login-bg);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+/* Soft airy daylight radial wash over top-left so hero typography is super crisp on any institution photo */
+.dshumilah-login-backdrop {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 75% 65% at 18% 12%, rgba(255, 255, 255, 0.94) 0%, rgba(248, 251, 255, 0.80) 48%, rgba(255, 255, 255, 0.14) 84%, rgba(15, 23, 42, 0.04) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 45%, rgba(15, 23, 42, 0.08) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Decorative bottom-left curved ribbon (navy + brand accent) */
+.dshumilah-login-wave-bl {
+    position: absolute;
+    left: -90px;
+    bottom: -140px;
+    width: 560px;
+    height: 240px;
+    background: #1f2937;
+    border-top: 26px solid var(--edutor-primary);
+    box-shadow: 0 -4px 0 4px rgba(255, 255, 255, 0.85);
+    border-radius: 50% 60% 0 0;
+    transform: rotate(15deg);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Decorative bottom-right accent sweep */
+.dshumilah-login-wave-br {
+    position: absolute;
+    right: -70px;
+    bottom: -115px;
+    width: 340px;
+    height: 170px;
+    background: var(--edutor-primary);
+    border-radius: 65% 45% 0 0;
+    transform: rotate(-11deg);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.pagelayout-login #page.dshumilah-login-stage {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto !important;
+    padding: clamp(1.5rem, 3.5vh, 3rem) clamp(1.5rem, 4vw, 4rem) !important;
+    background: transparent !important;
+    display: flex;
+    align-items: center;
+}
+
+.dshumilah-login-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(360px, 445px);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: center;
+}
+
+/* Left Hero Content */
+.dshumilah-login-hero {
+    align-self: flex-start;
+    padding-top: clamp(0.25rem, 1.5vh, 1.25rem);
+    padding-bottom: clamp(8rem, 22vh, 14rem);
+}
+
+.dshumilah-login-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: clamp(1.25rem, 2.5vh, 2rem);
+}
+
+.dshumilah-login-company-logo {
+    max-height: 54px;
+    max-width: 160px;
+    width: auto;
+    object-fit: contain;
+}
+
+.dshumilah-login-emblem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #0f172a;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    flex-shrink: 0;
+}
+
+.dshumilah-login-emblem-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2.5px dashed var(--edutor-primary);
+    color: #0f172a;
+    font-size: 1.35rem;
+    font-weight: 900;
+}
+
+.dshumilah-login-brand-divider {
+    width: 1.5px;
+    height: 44px;
+    background: rgba(15, 23, 42, 0.18);
+}
+
+.dshumilah-login-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.04;
+}
+
+.dshumilah-login-brand-line1 {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    color: #0f172a;
+    text-transform: uppercase;
+}
+
+.dshumilah-login-brand-line2 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: #334155;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+.dshumilah-login-accent {
+    color: var(--edutor-primary);
+}
+
+.dshumilah-login-headline {
+    margin: 0 0 0.65rem;
+    color: #0f172a;
+    font-size: clamp(2rem, 3.3vw, 2.85rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.dshumilah-login-pipe {
+    color: var(--edutor-primary);
+    font-weight: 300;
+    opacity: 0.7;
+}
+
+.dshumilah-login-tagline {
+    margin: 0 0 0.85rem;
+    max-width: 520px;
+    color: #1e293b;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.dshumilah-login-accent-bar {
+    width: 44px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--edutor-primary);
+    margin-bottom: 1.5rem;
+}
+
+/* 4 Frosted Glass Feature Tiles */
+.dshumilah-login-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    max-width: 540px;
+}
+
+.dshumilah-feature-pill {
+    flex: 1 1 102px;
+    max-width: 122px;
+    min-height: 102px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dshumilah-feature-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+.dshumilah-feature-icon {
+    color: var(--edutor-primary);
+    font-size: 1.55rem;
+    line-height: 1;
+}
+
+.dshumilah-feature-label {
+    color: #0f172a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Right Floating White Login Card */
+.pagelayout-login #region-main-box,
+.pagelayout-login #region-main,
+.pagelayout-login #region-main div[role="main"],
+.pagelayout-login .login-wrapper {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pagelayout-login .login-container.dshumilah-login-card {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 445px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 44px 38px 34px !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    border-radius: 26px !important;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18), 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Decorative top-right ribbon wave inside the floating card */
+.dshumilah-card-corner-wave {
+    position: absolute;
+    top: -42px;
+    right: -46px;
+    width: 165px;
+    height: 120px;
+    border-radius: 0 0 0 110px;
+    background: linear-gradient(135deg, rgba(var(--edutor-primary-rgb, 234, 88, 12), 0.72), var(--edutor-primary));
+    box-shadow: -14px 10px 0 0 rgba(var(--edutor-primary-rgb, 234, 88, 12), 0.16);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Decorative translucent pastel wave along bottom of card */
+.dshumilah-card-bottom-wave {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -48px;
+    height: 92px;
+    border-radius: 50% 50% 0 0;
+    background: var(--edutor-secondary);
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.dshumilah-loginform {
+    position: relative;
+    z-index: 2;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.dshumilah-card-header {
+    margin-bottom: 1.75rem;
+}
+
+.dshumilah-card-title {
+    margin: 0 0 0.35rem;
+    color: #0f172a;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.dshumilah-card-subtitle {
+    margin: 0 0 0.85rem;
+    color: #475569;
+    font-size: 0.96rem;
+    font-weight: 500;
+}
+
+.dshumilah-card-accent-bar {
+    width: 48px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--edutor-primary);
+}
+
+/* Inputs with leading icons and password visibility toggle */
+.dshumilah-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dshumilah-input-icon {
+    position: absolute;
+    left: 16px;
+    color: #64748b;
+    font-size: 1rem;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.pagelayout-login .dshumilah-input {
+    width: 100%;
+    height: 50px !important;
+    min-height: 50px !important;
+    padding: 0 16px 0 46px !important;
+    background-color: #f8fafc !important;
+    border: 1.25px solid #cbd5e1 !important;
+    border-radius: 11px !important;
+    color: #0f172a !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.pagelayout-login .dshumilah-input.dshumilah-input-password {
+    padding-right: 46px !important;
+}
+
+.pagelayout-login .dshumilah-input:focus {
+    background-color: #ffffff !important;
+    border-color: var(--edutor-primary) !important;
+    box-shadow: 0 0 0 3px rgba(var(--edutor-primary-rgb, 234, 88, 12), 0.14) !important;
+}
+
+.dshumilah-pw-toggle {
+    position: absolute;
+    right: 12px;
+    border: 0;
+    background: transparent;
+    color: #64748b;
+    font-size: 1rem;
+    padding: 6px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.dshumilah-pw-toggle:hover {
+    color: var(--edutor-primary);
+}
+
+/* Remember me & Forgot password row */
+.dshumilah-form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.88rem;
+}
+
+.dshumilah-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #1e293b;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dshumilah-checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--edutor-primary);
+    cursor: pointer;
+}
+
+.dshumilah-forgot-link {
+    color: var(--edutor-primary) !important;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+
+.dshumilah-forgot-link:hover {
+    text-decoration: underline !important;
+}
+
+/* Glossy Log In Button with right arrow */
+.pagelayout-login .dshumilah-login-btn {
+    position: relative;
+    width: 100%;
+    height: 52px;
+    border-radius: 13px !important;
+    border: 0 !important;
+    background: linear-gradient(180deg, var(--edutor-primary) 0%, color-mix(in srgb, var(--edutor-primary) 82%, #9a3412) 100%) !important;
+    color: #ffffff !important;
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(var(--edutor-primary-rgb, 234, 88, 12), 0.34) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.pagelayout-login .dshumilah-login-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+    box-shadow: 0 14px 28px rgba(var(--edutor-primary-rgb, 234, 88, 12), 0.42) !important;
+}
+
+.dshumilah-login-arrow {
+    position: absolute;
+    right: 20px;
+    font-size: 1rem;
+}
+
+/* "or" divider */
+.dshumilah-or-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 1.15rem 0;
+    color: #64748b;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.dshumilah-or-divider::before,
+.dshumilah-or-divider::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+/* Outlined "Access as Guest" button */
+.pagelayout-login .dshumilah-guest-btn {
+    height: 48px;
+    border-radius: 12px !important;
+    border: 1.5px solid rgba(var(--edutor-primary-rgb, 234, 88, 12), 0.65) !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 0.94rem !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pagelayout-login .dshumilah-guest-btn:hover {
+    background: var(--edutor-secondary) !important;
+    border-color: var(--edutor-primary) !important;
+}
+
+.dshumilah-guest-icon {
+    color: var(--edutor-primary);
+    font-size: 1.05rem;
+}
+
+.dshumilah-signup-link {
+    color: var(--edutor-primary) !important;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dshumilah-card-footer {
+    margin-top: 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.dshumilah-cookies-link {
+    border: 0;
+    background: transparent;
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    cursor: pointer;
+}
+
+.dshumilah-cookies-link:hover {
+    color: var(--edutor-primary);
+    text-decoration: underline;
+}
+
+@media (max-width: 992px) {
+    .dshumilah-login-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .dshumilah-login-hero {
+        padding-bottom: 0;
+    }
+
+    .dshumilah-login-wave-bl,
+    .dshumilah-login-wave-br {
+        display: none;
+    }
+}
+
+/* Modern Colour Picker Control in Company Appearance Form */
+.edutor-colourpicker-wrap {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.edutor-colourpicker-eyedropper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.edutor-colourpicker-eyedropper:hover,
+.edutor-colourpicker-eyedropper.is-sampling {
+    background: var(--edutor-secondary);
+    border-color: var(--edutor-primary);
+    color: var(--edutor-primary);
+}
+
+.edutor-colourpicker-swatch {
+    width: 38px;
+    height: 38px;
+    padding: 2px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    background: #ffffff;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.edutor-colourpicker-swatch::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.edutor-colourpicker-swatch::-webkit-color-swatch {
+    border: 0;
+    border-radius: 50%;
+}
+
+.edutor-colourpicker-hex {
+    width: 112px !important;
+    height: 38px !important;
+    padding: 0 10px !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9rem !important;
+    font-weight: 600;
+    color: #0f172a;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    background: #f8fafc !important;
+}
+
+.edutor-colourpicker-hex:focus {
+    background: #ffffff !important;
+    border-color: var(--edutor-primary) !important;
+}
+
+.edutor-colourpicker-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.edutor-colourpicker-clear:hover {
+    background: #fee2e2;
+    border-color: #fecaca;
+    color: #dc2626;
+}
+
+.edutor-colourpicker-presets {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 8px;
+    border-left: 1px solid #e2e8f0;
+}
+
+.edutor-colourpicker-preset {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1.5px solid rgba(15, 23, 42, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.edutor-colourpicker-preset:hover {
+    transform: scale(1.16);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    #page-blocks-iomad_company_admin-index .iomad_company_admin .tab-pane.active.iomadlink_container,
+    .pagelayout-mydashboard .iomad_company_admin .tab-pane.active.iomadlink_container,
+    .iomad_company_admin .tab-pane.active.iomadlink_container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 640px) {
+    #page-blocks-iomad_company_admin-index .iomad_company_admin .tab-pane.active.iomadlink_container,
+    .pagelayout-mydashboard .iomad_company_admin .tab-pane.active.iomadlink_container,
+    .iomad_company_admin .tab-pane.active.iomadlink_container {
+        grid-template-columns: 1fr !important;
+    }
+
+    .edutor-company-trigger {
+        min-width: 240px;
+    }
+}
