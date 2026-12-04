@@ -433,18 +433,25 @@ function combo_not_found($message = '') {
 }
 
 function combo_params() {
+    $decodeparts = static function(string $raw): string {
+        $items = array_map(static function(string $part): string {
+            return rtrim(rawurldecode($part), '=');
+        }, explode('&', $raw));
+        return implode('&', $items);
+    };
+
     if (isset($_SERVER['QUERY_STRING']) and strpos($_SERVER['QUERY_STRING'], 'file=/') === 0) {
         // url rewriting
-        $slashargument = substr($_SERVER['QUERY_STRING'], 6);
+        $slashargument = $decodeparts(substr($_SERVER['QUERY_STRING'], 6));
         return array($slashargument, true);
 
     } else if (isset($_SERVER['REQUEST_URI']) and strpos($_SERVER['REQUEST_URI'], '?') !== false) {
         $parts = explode('?', $_SERVER['REQUEST_URI'], 2);
-        return array($parts[1], false);
+        return array($decodeparts($parts[1]), false);
 
     } else if (isset($_SERVER['QUERY_STRING']) and strpos($_SERVER['QUERY_STRING'], '?') !== false) {
         // note: buggy or misconfigured IIS does return the query string in REQUEST_URI
-        return array($_SERVER['QUERY_STRING'], false);
+        return array($decodeparts($_SERVER['QUERY_STRING']), false);
 
     } else if ($slashargument = min_get_slash_argument(false)) {
         $slashargument = ltrim($slashargument, '/');
